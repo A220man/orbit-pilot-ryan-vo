@@ -30,13 +30,17 @@ Acceptance:
 
 ### implement-multi-phase-audit — Multi-phase audit execution engine
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Phase 1: Reconnaissance - discover attack surface
 - Phase 2: Hunting - execute unit tests against findings
 - Phase 3: Validation - verify findings independently
 - Phase 4: Reporting - generate artifacts
+
+Implementation: `backend/app/api/v1/audits.py`
+
+Tests: `backend/tests/test_phases.py`
 
 ### add-llm-adapter — LLM provider abstraction
 

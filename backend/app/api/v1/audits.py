@@ -267,3 +267,71 @@ async def get_phase_progress(audit_id: int, db: AsyncSession = Depends(get_db)):
             log_count=len(phase_logs),
         ))
     return phases
+
+@router.post("/audits/{audit_id}/phases/{phase_name}", response_model=PhaseProgress)
+async def start_audit_phase(
+    audit_id: int,
+    phase_name: str,
+    db: AsyncSession = Depends(get_db),
+):
+    """Start or advance a specific phase in the multi-phase audit execution engine.
+
+    Phases are: reconnaissance, hunting, validation, reporting.
+    Logs a "started" action and returns the updated phase progress.
+
+    - Phase 1: Reconnaissance - discover attack surface
+    - Phase 2: Hunting - execute unit tests against findings
+    - Phase 3: Validation - verify findings independently
+    - Phase 4: Reporting - generate artifacts
+    """
+    audit = await db.get(AuditRun, audit_id)
+    if not audit:
+        raise HTTPException(status_code=404, detail="Audit run not found")
+
+    if phase_name not in _PHASE_ORDER:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid phase name '{phase_name}'. Must be one of: {', '.join(_PHASE_ORDER)}",
+        )
+
+    # Log the phase start action
+    log = AuditLog(
+        audit_run_id=audit.id,
+        phase=phase_name,
+        action="started",
+        details={},
+        actor="api_user",
+    )
+    db.add(log)
+    await db.commit()
+    await db.refresh(log)
+
+    # Return updated phase progress
+    result = await db.execute(
+        select(AuditLog)
+        .where(AuditLog.audit_run_id == audit_id)
+        .order_by(AuditLog.timestamp.asc())
+    )
+    logs = result.scalars().all()
+
+    phases: List[PhaseProgress] = []
+    for phase in _PHASE_ORDER:
+        phase_logs = [log for log in logs if log.phase == phase]
+        completed_logs = [log for log in phase_logs if log.action in ("completed", "phase_completed")]
+        started_logs = [log for log in phase_logs if log.action in ("started", "phase_started")]
+        if completed_logs:
+            pstatus = "completed"
+        elif started_logs:
+            pstatus = "in_progress"
+        else:
+            pstatus = "pending"
+        started_at = started_logs[0].timestamp if started_logs else None
+        completed_at = completed_logs[-1].timestamp if completed_logs else None
+        phases.append(PhaseProgress(
+            phase=phase,
+            status=pstatus,
+            started_at=started_at,
+            completed_at=completed_at,
+            log_count=len(phase_logs),
+        ))
+    return phases[0]  # Return the requested phase progress
