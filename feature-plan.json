@@ -35,15 +35,19 @@
     {
       "id": "implement-multi-phase-audit",
       "title": "Multi-phase audit execution engine",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Phase 1: Reconnaissance - discover attack surface",
         "Phase 2: Hunting - execute unit tests against findings",
         "Phase 3: Validation - verify findings independently",
         "Phase 4: Reporting - generate artifacts"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/api/v1/audits.py"
+      ],
+      "tests": [
+        "backend/tests/test_phases.py"
+      ]
     },
     {
       "id": "add-llm-adapter",
