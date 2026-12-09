@@ -334,7 +334,12 @@ async def start_audit_phase(
             completed_at=completed_at,
             log_count=len(phase_logs),
         ))
-    return phases[0]  # Return the requested phase progress
+    # Return the progress for the completed phase
+    phase_progress = next(
+        (p for p in phases if p.phase == phase_name),
+        phases[0]  # fallback to first phase if not found
+    )
+    return phase_progress
 
 @router.post("/audits/{audit_id}/phases/{phase_name}/complete", response_model=PhaseProgress)
 async def complete_audit_phase(
@@ -401,4 +406,9 @@ async def complete_audit_phase(
             completed_at=completed_at,
             log_count=len(phase_logs),
         ))
-    return phases[0]  # Return the requested phase progress
+    # Return the progress for the completed phase
+    phase_progress = next(
+        (p for p in phases if p.phase == phase_name),
+        phases[0]  # fallback to first phase if not found
+    )
+    return phase_progress
