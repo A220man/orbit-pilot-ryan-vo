@@ -1,6 +1,18 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.11.0 — work-in-progress checkpoint
+
+### Added
+- Multi-phase audit execution engine with 4 phases (reconnaissance, hunting, validation, reporting)
+- `GET /api/v1/audits/{audit_id}/phases` — Returns phase progress
+- `POST /api/v1/audits/{audit_id}/phases/{phase_name}` — Starts/advances a phase
+- `POST /api/v1/audits/{audit_id}/phases/{phase_name}/complete` — Completes a phase
+- PhaseProgress schema with phase, status, started_at, completed_at, log_count
+- Fixed phase progress return value to return specific phase instead of always `phases[0]`
 
 Partial code published for continued development. Known issues: STATUS.md.
 
