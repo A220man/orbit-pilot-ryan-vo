@@ -12,6 +12,10 @@ from app.core.database import Base
 from app.main import create_app
 from app.core.database import get_db
 
+# Import models to ensure they're registered with Base.metadata
+# This must happen before create_tables() runs in the fixture
+from app.models import AuditLog  # noqa: F401 - ensures audit_logs table is created
+
 # Use in-memory SQLite for tests
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
@@ -40,6 +44,7 @@ async def get_test_db():
 @pytest.fixture(autouse=True)
 def setup_db():
     import asyncio
+    
     async def create_tables():
         async with test_engine.begin() as conn:
             await conn.run_sync(Base.metadata.create_all)

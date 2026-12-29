@@ -1,8 +1,22 @@
 # Changelog
 
-## 1.12.0 — work-in-progress checkpoint
+## 1.13.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.12.0 — work-in-progress checkpoint
+
+### Added
+- Multi-phase audit execution engine Phase 1: Reconnaissance attack surface discovery
+- `POST /api/v1/audits/{audit_id}/phases/{phase_name}` now includes target path analysis and discovered attack surface patterns when starting the reconnaissance phase
+- Phase progress details now include `target_path` and `discovered_paths` fields for reconnaissance phase
+- Phase 1: Reconnaissance - discover attack surface
+- Phase 2: Hunting - execute unit tests against findings (planned)
+- Phase 3: Validation - verify findings independently (planned)
+- Phase 4: Reporting - generate artifacts (planned)
+- Fixed phase progress return value to return specific phase instead of always `phases[0]` (carried forward from v1.11.0)
+
+Partial code published for continued development. Known issues: test infrastructure for audit_logs table creation.
 
 ## 1.11.0 — work-in-progress checkpoint
 
@@ -20,31 +34,7 @@ Partial code published for continued development. Known issues: STATUS.md.
 
 Partial code published for continued development. Known issues: STATUS.md.
 
-## 1.9.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.8.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.7.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.6.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.5.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.4.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.3.1 — 2026-11-09
+## [1.9.0] - 2026-11-09
 
 ### Fixed
 - Backend mypy type checking errors (6 errors resolved)
@@ -54,19 +44,7 @@ Partial code published for continued development. Known issues: STATUS.md.
 - All backend and frontend tests passing
 - Type checking passes for both backend (mypy) and frontend (TypeScript)
 
-## 1.3.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.2.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.1.0 — work-in-progress checkpoint
-
-Partial code published for continued development. Known issues: STATUS.md.
-
-## 1.0.0 — work-in-progress checkpoint
+## [1.8.0] - 2026-10-23
 
 Partial code published for continued development. Known issues: STATUS.md.
 

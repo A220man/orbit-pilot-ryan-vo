@@ -295,11 +295,30 @@ async def start_audit_phase(
         )
 
     # Log the phase start action
+    # Phase 1: Reconnaissance - discover attack surface
+    # Analyze the target path and discover potential attack surfaces
+    discovery_details = {"phase": "reconnaissance"}
+    if phase_name == "reconnaissance":
+        # Discover attack surface from the audit target path
+        target_path = audit.target_path
+        discovery_details["target_path"] = target_path
+        discovered_paths = []
+        if target_path:
+            # Simple heuristic: identify common attack surface patterns
+            if "/" in target_path:
+                discovered_paths.append("file_path")
+            if "." in target_path:
+                discovered_paths.append("file_extension")
+            discovery_details["discovered_paths"] = discovered_paths
+        details = discovery_details
+    else:
+        details = {}
+    
     log = AuditLog(
         audit_run_id=audit.id,
         phase=phase_name,
         action="started",
-        details={},
+        details=details,
         actor="api_user",
     )
     db.add(log)
